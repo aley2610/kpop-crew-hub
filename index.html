@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Pop Crew Hub ✨</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#9c6ade" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-lilac pattern-grid">
+
+  <!-- TOAST BİLDİRİM -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- SARILMA ANİMASYONU -->
+  <div id="hugOverlay" class="hug-overlay hidden">
+    <div class="hug-box">
+      <div class="hug-emoji">🫂💖</div>
+      <h2 id="hugText">Sanal sarılma gönderildi!</h2>
+    </div>
+  </div>
+
+  <!-- DİJİTAL LIGHTSTICK MODU -->
+  <div id="lightstickOverlay" class="lightstick-overlay hidden">
+    <div class="ls-controls">
+      <select id="lsColorSelect">
+        <option value="radial-gradient(circle, #ffd166, #ff7eb6, #261d36)">🌅 Sunset / ATEEZ</option>
+        <option value="radial-gradient(circle, #ff3838, #1e272e, #000000)">🩸 Kırmızı-Siyah / ENHYPEN (Engene Bong)</option>
+        <option value="radial-gradient(circle, #ffffff, #b2bec3, #636e72)">🤍 Beyaz-Gri / Evan</option>
+        <option value="radial-gradient(circle, #b388ff, #6c5ce7, #1c1626)">💜 Mor / BTS (ARMY Bomb)</option>
+        <option value="radial-gradient(circle, #ff7eb6, #ffe3ef, #59263c)">🌸 Pembe / TWICE (Candybong)</option>
+        <option value="radial-gradient(circle, #ff4757, #2f3542, #1e272e)">❤️ Kırmızı-Siyah / Stray Kids (Nachimbong)</option>
+        <option value="radial-gradient(circle, #00d2d3, #ff9ff3, #222f3e)">💎 Aurora / aespa</option>
+        <option value="radial-gradient(circle, #48dbfb, #0abde3, #192a56)">🦋 Mavi / NewJeans (Binky Bong)</option>
+        <option value="radial-gradient(circle, #feca57, #ff9f43, #2c2c54)">⭐ Sarı-Turuncu / IVE</option>
+        <option value="radial-gradient(circle, #1dd1a1, #10ac84, #0a3d62)">💚 Nane-Yeşil / NCT (Neobong)</option>
+        <option value="radial-gradient(circle, #ff6b81, #1e272e, #000000)">🖤 Pembe-Siyah / BLACKPINK</option>
+        <option value="radial-gradient(circle, #a29bfe, #74b9ff, #2d3436)">🌌 Pastel / SEVENTEEN (Caratbong)</option>
+      </select>
+      <button id="closeLightstickBtn" class="mini-btn solid">Kapat ✕</button>
+    </div>
+    <div class="ls-glow">
+      <div class="ls-stick">🪄</div>
+      <div class="ls-caption">Ekranı salla veya ritme eşlik et! ✨</div>
+    </div>
+  </div>
+
+  <!-- 1. EKRAN: KAYIT / GİRİŞ -->
+  <div id="authScreen" class="modal-screen">
+    <div class="auth-card">
+      <h1>✨ K-Pop Crew Hub</h1>
+      <p class="muted">Profilini oluştur, grubunu kur veya davet koduyla katıl!</p>
+      <div class="form-group">
+        <label>İsmin / Takma Adın</label>
+        <input type="text" id="regName" placeholder="Örn: Ece" />
+      </div>
+      <div class="form-group">
+        <label>Doğum Tarihin</label>
+        <input type="date" id="regBday" />
+      </div>
+      <div class="two-col-mini">
+        <div class="form-group">
+          <label>Avatar Emojin</label>
+          <select id="regEmoji">
+            <option value="🎀">🎀</option><option value="🍓">🍓</option>
+            <option value="🦋">🦋</option><option value="🐰">🐰</option>
+            <option value="🧸">🧸</option><option value="💜">💜</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Bias'ın</label>
+          <input type="text" id="regBias" placeholder="Örn: San / Felix / Wonyoung" />
+        </div>
+      </div>
+      <button id="registerBtn" class="primary-btn full-btn">Kayıt Ol ve Başla ✨</button>
+    </div>
+  </div>
+
+  <!-- 2. EKRAN: GRUP KUR / KATIL -->
+  <div id="lobbyScreen" class="modal-screen hidden">
+    <div class="auth-card">
+      <h2>👋 Hoş Geldin, <span id="lobbyUserName"></span>!</h2>
+      <p class="muted">Yeni bir arkadaş grubu kur ya da davet kodunu gir.</p>
+      <div class="lobby-section">
+        <h3>➕ Yeni Grup Kur</h3>
+        <div class="inline-form">
+          <input type="text" id="newGroupName" placeholder="Örn: K-Pop Kızları 💜" />
+          <button id="createGroupBtn" class="primary-btn small">Oluştur</button>
+        </div>
+      </div>
+      <div class="lobby-section">
+        <h3>🔑 Davet Koduyla Katıl</h3>
+        <div class="inline-form">
+          <input type="text" id="joinCodeInput" placeholder="Örn: KPOP-1234" />
+          <button id="joinGroupBtn" class="primary-btn small">Katıl</button>
+        </div>
+      </div>
+      <div id="myGroupsList" class="my-groups-list"></div>
+      <button id="logoutBtn" class="mini-btn solid" style="margin-top:12px;">Profili Değiştir / Çıkış</button>
+    </div>
+  </div>
+
+  <!-- 3. EKRAN: ANA UYGULAMA -->
+  <div id="appScreen" class="hidden">
+    <div id="bdayBanner" class="bday-banner hidden">
+      <span id="bdayBannerText"></span>
+      <button id="confettiBtn" class="mini-btn">Konfeti Patlat 🎊</button>
+    </div>
+
+    <header class="top-bar">
+      <div>
+        <div class="logo" id="activeGroupTitle">✨ K-Pop Hub</div>
+        <div class="invite-badge">
+          Kod: <strong id="activeInviteCode">----</strong>
+          <button id="copyCodeBtn" class="tiny-btn">Kopyala</button>
+          <button id="switchGroupBtn" class="tiny-btn">Grup Değiştir</button>
+          <span class="streak-badge" id="streakBadge">🔥 1 Gün</span>
+          <span class="xp-badge" id="groupLevelBadge">⭐ Lv.1 Ekip</span>
+        </div>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="home">🏠 Ana Ekran</button>
+        <button class="tab-btn" data-tab="study">📚 Study & Pet</button>
+        <button class="tab-btn" data-tab="games">🎮 Oyun & Gacha</button>
+        <button class="tab-btn" data-tab="plan">📅 Plan & Watch</button>
+        <button class="tab-btn" data-tab="media">🎧 Medya</button>
+        <button class="tab-btn" data-tab="memories">💌 Anı & Mektup</button>
+        <button class="tab-btn" data-tab="customize">🎨 Ayarlar</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- SEKME 1: ANA EKRAN -->
+      <section id="home" class="tab-content active">
+        <div id="idolBdayAlert" class="idol-bday-alert hidden"></div>
+
+        <div class="top-widgets">
+          <div class="song-bar">
+            <span>🎵 Günün Şarkısı:</span>
+            <strong id="dailySongText">Seçilmedi</strong>
+            <button id="editSongBtn" class="mini-btn">Değiştir</button>
+          </div>
+          <div class="countdown-bar">
+            <span>🎂 Sıradaki Doğum Günü:</span>
+            <strong id="nextBdayInfo">--</strong>
+          </div>
+          <div class="countdown-bar">
+            <span id="customCdLabel">⏳ Ortak Geri Sayım:</span>
+            <strong id="customCdInfo">Ayarlanmadı</strong>
+            <button id="editCustomCdBtn" class="mini-btn">Ayarla</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="memberCards"></div>
+
+        <div class="two-col" style="margin-bottom:18px;">
+          <div class="panel">
+            <h3>🏆 Haftalık En'ler & Rozetler</h3>
+            <div id="weeklyAwards" class="chip-list"></div>
+            <div id="groupBadges" class="chip-list" style="margin-top:8px;"></div>
+          </div>
+          <div class="panel">
+            <h3>🎁 Ortak Kilitli Sürpriz Kutu</h3>
+            <p class="muted" id="questBoxStatus">Kilidi açmak için ekipçe toplam 3 Pomodoro (75 dk) çalışın!</p>
+            <div id="questBoxContent" class="wish-display hidden">🎉 Tebrikler! Üçünüz de harika bir ekipsiniz, iyi ki varsınız! 💜</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom:18px;">
+          <div class="panel">
+            <h3>🌙 Uyku, Su & Ruh Hali</h3>
+            <div class="choice-row">
+              <button id="goodMorningBtn" class="ping-btn">☀️ Günaydın</button>
+              <button id="goodNightBtn" class="ping-btn">🌙 İyi Geceler</button>
+              <button id="waterPlusBtn" class="ping-btn">💧 +1 Su</button>
+            </div>
+            <div class="inline-form" style="margin:8px 0;">
+              <input type="text" id="dreamInput" placeholder="Sabah rüyanı not al... 💭" />
+              <button id="saveDreamBtn" class="mini-btn solid">Kaydet</button>
+            </div>
+            <div id="dreamList" class="chip-list"></div>
+            <label class="label">Bugünkü Ruh Halin (Mood Tracker):</label>
+            <div class="choice-row">
+              <button class="mood-btn" data-mood="😄 Mutlu">😄</button>
+              <button class="mood-btn" data-mood="🥺 Duygusal">🥺</button>
+              <button class="mood-btn" data-mood="😴 Uykulu">😴</button>
+              <button class="mood-btn" data-mood="🔥 Enerjik">🔥</button>
+              <button class="mood-btn" data-mood="😤 Stresli">😤</button>
+            </div>
+            <div id="moodHistoryList" class="chip-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3>💬 Bias "Bubble" Mesajı</h3>
+            <div id="bubbleBox" class="wish-display">💌 Yeni bir Bubble mesajın var! Tıkla ve oku.</div>
+            <button id="drawBubbleBtn" class="primary-btn full-btn">Mesajı Aç 💜</button>
+
+            <hr class="divider">
+            <h3>🎙️ Sesli Not (Voice Memo)</h3>
+            <div class="choice-row">
+              <button id="recordVoiceBtn" class="primary-btn small">🔴 Kayıt Başlat (Max 10sn)</button>
+              <button id="stopVoiceBtn" class="mini-btn solid hidden">⏹ Durdur</button>
+            </div>
+            <div id="voiceList" class="playlist-list"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:18px;">
+          <h3>💭 Günlük Check-in: <span id="dailyQuestionText"></span></h3>
+          <div class="inline-form">
+            <input type="text" id="dailyAnswerInput" placeholder="Cevabını yaz..." />
+            <button id="saveDailyAnswerBtn" class="primary-btn small">Paylaş</button>
+          </div>
+          <div id="dailyAnswersList" class="chip-list"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="ping-box">
+            <h3>💌 Hızlı Dürt & Sanal Sarılma</h3>
+            <div class="ping-buttons">
+              <button class="ping-btn" data-msg="Özledim seni! 🥺">🥺 Özledim</button>
+              <button class="ping-btn" data-msg="ACİL DEDİKODU VAR! ☕">☕ Dedikodu</button>
+              <button class="ping-btn" data-msg="Derse gel! 📚">📚 Derse Gel</button>
+              <button id="sendHugBtn" class="ping-btn">🫂 Sarıl</button>
+            </div>
+            <div id="pingLog" class="ping-log">Henüz dürtme yok.</div>
+            <h4 style="margin:14px 0 6px;">📜 Son Aktiviteler</h4>
+            <div id="activityLog" class="activity-box"></div>
+          </div>
+
+          <div class="ping-box">
+            <h3>💬 Mini Sohbet</h3>
+            <div id="chatMessages" class="chat-box"></div>
+            <div class="inline-form">
+              <input type="text" id="chatInput" placeholder="Kısa bir not bırak..." />
+              <button id="sendChatBtn" class="primary-btn small">Gönder</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 2: STUDY ROOM & PET -->
+      <section id="study" class="tab-content">
+        <div style="text-align:right; margin-bottom:10px;">
+          <button id="toggleZenBtn" class="mini-btn solid">🧘 Zen Mode (Odaklan)</button>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>📚 Ortak Study Room (Pomodoro)</h3>
+            <div class="pomo-display" id="pomoTimer">25:00</div>
+            <div class="choice-row" style="justify-content:center;">
+              <button id="pomoStartBtn" class="primary-btn small">▶ Çalışmaya Başla</button>
+              <button id="pomoPauseBtn" class="mini-btn solid">⏸ Duraklat</button>
+              <button id="pomoResetBtn" class="mini-btn solid">↻ Sıfırla</button>
+            </div>
+            <label class="label">🎧 Ortam Sesi (Ambiyans):</label>
+            <div class="choice-row">
+              <button class="ambient-btn" data-sound="none">🔇 Kapalı</button>
+              <button class="ambient-btn" data-sound="rain">🌧️ Yağmur</button>
+              <button class="ambient-btn" data-sound="lofi">☕ Kafe / Lo-Fi</button>
+            </div>
+            <h4 style="margin:14px 0 6px;">🏆 Çalışma Liderlik Tablosu</h4>
+            <div id="studyLeaderboard" class="playlist-list"></div>
+
+            <hr class="divider">
+            <h3>⏰ Sınav & Ödev Geri Sayım</h3>
+            <div class="form-group">
+              <input type="text" id="examName" placeholder="Örn: Matematik Sınavı" />
+              <input type="date" id="examDate" />
+              <button id="addExamBtn" class="primary-btn small">Ekle</button>
+            </div>
+            <div id="examList" class="playlist-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3>🐱 Ortak Sanal Evcil Hayvan</h3>
+            <div class="pet-box">
+              <div id="petEmoji" class="pet-avatar">🐰</div>
+              <div id="petName" class="pc-name">Mochi</div>
+              <div id="petStats" class="muted">Seviye 1 • XP: 0 / 50</div>
+              <div class="battery-bar" style="margin:8px 0;"><div id="petXpFill" class="battery-fill" style="width:0%"></div></div>
+            </div>
+            <div class="choice-row" style="justify-content:center;">
+              <button id="feedPetBtn" class="primary-btn small">🍓 Besle (+10 XP)</button>
+              <button id="playPetBtn" class="mini-btn solid">🧶 Sev / Oyna (+5 XP)</button>
+            </div>
+
+            <hr class="divider">
+            <h3>✅ Günlük Ders Hedefleri (To-Do)</h3>
+            <div class="inline-form">
+              <input type="text" id="studyTodoInput" placeholder="Örn: 30 soru çöz..." />
+              <button id="addStudyTodoBtn" class="primary-btn small">Ekle</button>
+            </div>
+            <ul id="studyTodoList" class="bucket-list"></ul>
+
+            <hr class="divider">
+            <h3>🃏 Flaş Kart (Flashcard) Çalışma</h3>
+            <div id="flashcardBox" class="flashcard" onclick="flipFlashcard()">Kart çevirmek için tıkla 🔄</div>
+            <div class="choice-row" style="justify-content:center;">
+              <button id="nextFlashBtn" class="mini-btn solid">Sonraki Kart →</button>
+            </div>
+            <div class="inline-form" style="margin-top:8px;">
+              <input type="text" id="fcFront" placeholder="Ön yüz (Soru/Kelime)" />
+              <input type="text" id="fcBack" placeholder="Arka yüz (Cevap)" />
+              <button id="addFlashBtn" class="primary-btn small">Ekle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 3: OYUN, GACHA, WISHLIST, TOPLOADER, WORLD CUP, KLİP TAHMİN -->
+      <section id="games" class="tab-content">
+        <div class="two-col">
+          <div class="panel">
+            <h3>🎴 Günlük Photocard (Gacha)</h3>
+            <div id="collectionProgress" class="muted" style="font-weight:700;">Koleksiyon: %0</div>
+            <button id="drawGachaBtn" class="primary-btn full-btn">Kart Çek ✨</button>
+            <div id="gachaResult" class="wish-display">Henüz kart çekilmedi</div>
+
+            <div class="choice-row" style="justify-content:center; margin-bottom:8px;">
+              <button id="showOwnedBtn" class="tiny-btn">Çıkanlarım</button>
+              <button id="showWishlistBtn" class="tiny-btn">Eksik Kartlar (Wishlist)</button>
+            </div>
+
+            <div class="form-group" style="padding-top:10px; border-top:1px dashed rgba(0,0,0,0.15);">
+              <label style="font-weight:700; font-size:0.88rem;">➕ Havuza Toplu/Tekli Kart Ekle (Herhangi bir grup!):</label>
+              <input type="text" id="gachaCardName" placeholder="Kart Adı (İsteğe bağlı)" />
+              <select id="gachaCardRarity">
+                <option value="AUTO">🎲 Rastgele Nadirlik (Otomatik)</option>
+                <option value="COMMON">COMMON</option>
+                <option value="RARE">RARE</option>
+                <option value="HOLO">HOLO (En Nadir)</option>
+              </select>
+              <input type="file" id="gachaCardFile" accept="image/*" multiple />
+              <button id="addGachaPoolBtn" class="mini-btn solid">Havuza Ekle 📸</button>
+            </div>
+
+            <div id="gachaCollection" class="gacha-grid"></div>
+            <div id="gachaWishlist" class="gacha-grid hidden"></div>
+
+            <hr class="divider">
+            <h3>🎀 Toploader Sticker Dekor Editörü</h3>
+            <p class="muted">Sticker'a tıkla, sonra kartın üstünde istediğin yere sürükle!</p>
+            <div id="toploaderCanvas" class="toploader-box">
+              <div id="tlImgWrap">Önce bir kart çek!</div>
+              <div id="tlStickersLayer"></div>
+            </div>
+            <div class="choice-row">
+              <button class="tl-stick-btn" data-s="🎀">🎀</button>
+              <button class="tl-stick-btn" data-s="✨">✨</button>
+              <button class="tl-stick-btn" data-s="🦋">🦋</button>
+              <button class="tl-stick-btn" data-s="💖">💖</button>
+              <button class="tl-stick-btn" data-s="🌸">🌸</button>
+              <button class="tl-stick-btn" data-s="⭐">⭐</button>
+              <button id="clearTlBtn" class="tiny-btn">Temizle</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>🏆 K-Pop Şarkı Turnuvası (World Cup)</h3>
+            <div id="wcBox" class="wc-grid"></div>
+            <button id="resetWcBtn" class="mini-btn solid full-btn" style="margin-top:8px;">Turnuvayı Başlat / Sıfırla</button>
+
+            <hr class="divider">
+            <h3>🎬 Emoji / Klip Tahmin Oyunu</h3>
+            <div id="mvGuessList" class="playlist-list"></div>
+            <div class="inline-form" style="margin-top:8px;">
+              <input type="text" id="mvEmojiInput" placeholder="İpucu emojiler (örn: 🏴‍☠️🌶️)" />
+              <input type="text" id="mvAnsInput" placeholder="Şarkı adı" />
+              <button id="addMvGuessBtn" class="mini-btn solid">Ekle</button>
+            </div>
+
+            <hr class="divider">
+            <h3>🔄 Gacha Kart Takas (Trade) Alanı</h3>
+            <div class="inline-form">
+              <input type="text" id="tradeOfferInput" placeholder="Örn: San veriyorum, Felix istiyorum" />
+              <button id="addTradeBtn" class="primary-btn small">Teklif Yaz</button>
+            </div>
+            <div id="tradeList" class="playlist-list"></div>
+
+            <hr class="divider">
+            <h3>🙈 Kör Sıralama (Genel K-Pop)</h3>
+            <div id="blindCurrent" class="wish-display">Başlamak için "İdol Getir"e bas</div>
+            <div class="choice-row">
+              <button id="nextBlindBtn" class="primary-btn small">🎲 İdol Getir</button>
+              <button id="resetBlindBtn" class="mini-btn solid">Sıfırla</button>
+            </div>
+            <div id="blindSlots" class="playlist-list"></div>
+
+            <hr class="divider">
+            <h3>🎡 Karar Çarkı & 🥠 Kurabiye</h3>
+            <input type="text" id="wheelItemsInput" value="Ders Çalış 📚, MV İzle 🎬, Gacha Çek 🎴, Sohbet Et 💬, Uyu 😴" style="width:100%; margin-bottom:8px;" />
+            <div class="wheel-wrap"><div id="wheelDisplay" class="wheel-circle">🎯</div></div>
+            <button id="spinWheelBtn" class="primary-btn full-btn">Çarkı Çevir 🎡</button>
+            <div id="fortuneOutput" class="wish-display" style="margin-top:10px;">Kurabiyeyi kırmak için tıkla!</div>
+            <button id="openFortuneBtn" class="mini-btn solid">Kurabiyeyi Kır 🥠</button>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:18px;">
+          <div class="panel">
+            <h3>📊 Günün Anketi</h3>
+            <div id="pollQuestion" class="poll-q"></div>
+            <div id="pollOptions"></div>
+            <button id="newPollBtn" class="mini-btn solid" style="margin-top:10px;">Anket Oluştur</button>
+          </div>
+          <div class="panel">
+            <h3>🧠 Arkadaşlık / K-Pop Quiz'i</h3>
+            <div id="quizBox"></div>
+            <div class="inline-form" style="margin-top:10px;">
+              <input type="text" id="newQuizQ" placeholder="Soru yaz..." />
+              <input type="text" id="newQuizA" placeholder="Doğru cevap..." />
+              <button id="addQuizBtn" class="mini-btn solid">Soru Ekle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 4: PLAN, VISION BOARD & WATCH PARTY -->
+      <section id="plan" class="tab-content">
+        <div class="two-col">
+          <div class="panel">
+            <h3>📅 Comeback & Doğum Günü Takvimi</h3>
+            <div class="form-group">
+              <input type="text" id="eventTitle" placeholder="Örn: Comeback / Online Quiz Gecesi" />
+              <input type="date" id="eventDate" />
+              <button id="addEventBtn" class="primary-btn small">Takvime Ekle</button>
+            </div>
+            <div id="calendarList" class="playlist-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3>🍿 Ortak İzleme (Watch Party)</h3>
+            <div class="form-group">
+              <input type="text" id="watchTitle" placeholder="K-Drama, MV veya Konser..." />
+              <input type="text" id="watchTime" placeholder="Saat Notu (Örn: Bugün 21:00)" />
+              <button id="addWatchBtn" class="primary-btn small">Listeye Ekle</button>
+            </div>
+            <div id="watchList" class="playlist-list"></div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:18px;">
+          <div class="panel">
+            <h3>🌟 Konser & Albüm Hayal Panosu (Vision Board)</h3>
+            <div class="form-group">
+              <input type="text" id="visionText" placeholder="Örn: Dünya Turu Konseri / Yeni Albüm" />
+              <input type="file" id="visionFile" accept="image/*" />
+              <button id="addVisionBtn" class="primary-btn small">Panoya Ekle ✨</button>
+            </div>
+            <div id="visionGrid" class="gallery-grid"></div>
+          </div>
+
+          <div class="panel">
+            <h3>✅ Grup Hedefleri & Ortak Birikim</h3>
+            <div class="inline-form">
+              <input type="text" id="bucketInput" placeholder="Hedef ekle..." />
+              <button id="addBucketBtn" class="primary-btn small">Ekle</button>
+            </div>
+            <ul id="bucketList" class="bucket-list"></ul>
+            <hr class="divider">
+            <div class="inline-form">
+              <input type="text" id="expDesc" placeholder="Örn: Albüm birikimi" />
+              <input type="number" id="expAmount" placeholder="₺" style="max-width:90px;" />
+              <button id="addExpBtn" class="primary-btn small">Ekle</button>
+            </div>
+            <div id="expenseList" class="playlist-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 5: MEDYA, MASAM/KOMBİNİM & LIGHTSTICK -->
+      <section id="media" class="tab-content">
+        <div class="panel" style="margin-bottom:18px; text-align:center;">
+          <h3>🪄 Dijital Lightstick Modu</h3>
+          <p class="muted">Watch Party yaparken veya konser izlerken ekranı tam ekran lightstick'e çevir!</p>
+          <button id="openLightstickBtn" class="primary-btn">Lightstick'i Aç ✨</button>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>🎧 Ortak Playlist</h3>
+            <div id="miniPlayerWrap" class="mini-player-wrap hidden">
+              <div class="mini-player-header">
+                <span id="nowPlayingTitle">🎵 Çalıyor...</span>
+                <button id="closePlayerBtn" class="tiny-btn">Kapat ✕</button>
+              </div>
+              <div id="embedContainer" class="embed-container"></div>
+            </div>
+            <div class="form-group">
+              <input type="text" id="trackTitle" placeholder="Şarkı Adı" />
+              <input type="url" id="trackUrl" placeholder="YouTube, YT Music veya Spotify linki..." />
+              <button id="addTrackBtn" class="primary-btn small">Listeye Ekle</button>
+            </div>
+            <div id="playlistContainer" class="playlist-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3>☕ "Masam Nasıl / Kombinim?" & Galeri</h3>
+            <div class="form-group">
+              <label>Günlük Fotoğraf (Masa, Kahve, Kombin veya Bias):</label>
+              <input type="file" id="galleryFile" accept="image/*" />
+              <input type="text" id="galleryCaption" placeholder="Alt yazı (Örn: Bugünkü çalışma masam 📚)" />
+              <button id="addGalleryBtn" class="primary-btn small">Galeriye Ekle ✨</button>
+            </div>
+            <div id="galleryGrid" class="gallery-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKME 6: ANILAR, DOODLE ÇİZİM, KARTPOSTAL & KAPSÜL -->
+      <section id="memories" class="tab-content">
+        <div class="panel" style="margin-bottom:18px;">
+          <h3>🎨 Ortak Karalama / Doodle Tahtası</h3>
+          <canvas id="doodleCanvas" width="320" height="180" class="doodle-canvas"></canvas>
+          <div class="choice-row">
+            <input type="color" id="doodleColor" value="#9c6ade" />
+            <button id="clearDoodleBtn" class="mini-btn solid">Temizle</button>
+            <button id="saveDoodleBtn" class="primary-btn small">Galeriye Kaydet 📌</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>💌 Dijital Kartpostal Gönder</h3>
+            <div class="form-group">
+              <input type="text" id="postcardTo" placeholder="Kime? (Örn: Tüm Gruba)" />
+              <input type="text" id="postcardMsg" placeholder="Kartpostal mesajın..." />
+              <button id="sendPostcardBtn" class="primary-btn small">Kartpostal Gönder 💌</button>
+            </div>
+            <div id="postcardList" class="polaroid-grid"></div>
+          </div>
+
+          <div class="panel">
+            <h3>🫙 Dilek & İltifat Kavanozu</h3>
+            <div id="wishOutput" class="wish-display">✨ Kavanozdan bir not çek...</div>
+            <button id="drawWishBtn" class="primary-btn">Not Çek 🎲</button>
+            <div class="inline-form" style="margin-top:12px;">
+              <input type="text" id="newWishInput" placeholder="Kavanoza not ekle..." />
+              <button id="addWishBtn" class="mini-btn solid">Ekle</button>
+            </div>
+
+            <hr class="divider">
+            <h3>⏳ Zaman Kapsülü</h3>
+            <div class="form-group">
+              <input type="text" id="capsuleText" placeholder="Geleceğe bir not bırak..." />
+              <input type="date" id="capsuleDate" />
+              <button id="addCapsuleBtn" class="primary-btn small">Kilitle & Sakla 🔒</button>
+            </div>
+            <div id="capsuleList" class="playlist-list"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:18px;">
+          <h2>📸 Ortak Anı Duvarı</h2>
+          <div class="memory-form">
+            <input type="text" id="memoryNote" placeholder="Tatlı bir not bırak..." />
+            <button id="addMemoryBtn" class="primary-btn small">Panoya As 📌</button>
+          </div>
+          <div class="polaroid-grid" id="memoryGrid"></div>
+        </div>
+      </section>
+
+      <!-- SEKME 7: KİŞİSELLEŞTİRME -->
+      <section id="customize" class="tab-content">
+        <div class="panel">
+          <h2>🎨 Tema, Desen & Mevsim / Özel Gün Efektleri</h2>
+          <div class="choice-row">
+            <button class="theme-pick" data-theme="theme-lilac">💜 Lila</button>
+            <button class="theme-pick" data-theme="theme-pink">🌸 Pembe</button>
+            <button class="theme-pick" data-theme="theme-mint">🍵 Nane</button>
+            <button class="theme-pick" data-theme="theme-blue">☁️ Mavi</button>
+            <button class="theme-pick" data-theme="theme-dark">🖤 Gece</button>
+          </div>
+          <div class="choice-row">
+            <button class="pattern-pick" data-pattern="pattern-grid">📓 Kareli</button>
+            <button class="pattern-pick" data-pattern="pattern-dots">✨ Puantiye</button>
+            <button class="pattern-pick" data-pattern="pattern-plain">☁️ Düz</button>
+          </div>
+          <label class="label">Mevsim / Özel Gün Efekti:</label>
+          <div class="choice-row">
+            <button class="effect-pick" data-effect="none">🚫 Kapalı</button>
+            <button class="effect-pick" data-effect="sakura">🌸 Sakura</button>
+            <button class="effect-pick" data-effect="stars">✨ Yıldızlar</button>
+            <button class="effect-pick" data-effect="snow">❄️ Kar</button>
+            <button class="effect-pick" data-effect="autumn">🍂 Sonbahar</button>
+            <button class="effect-pick" data-effect="hearts">💖 Kalp</button>
+            <button class="effect-pick" data-effect="bday">🎉 Doğum Günü</button>
+          </div>
+
+          <hr class="divider">
+          <h3>🖼️ Arka Plan Fotoğrafı</h3>
+          <div class="form-group">
+            <input type="file" id="bgFileInput" accept="image/*" />
+            <button id="clearBgBtn" class="mini-btn solid" style="margin-top:6px;">Arka Plan Fotoğrafını Kaldır</button>
+          </div>
+
+          <hr class="divider">
+          <h3>👤 Kendi Kartını Güncelle</h3>
+          <div class="two-col">
+            <div class="form-group">
+              <label>Profil Fotoğrafı:</label>
+              <input type="file" id="avatarFileInput" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label>Anlık Mod / Durum</label>
+              <input type="text" id="editStatus" placeholder="Örn: Ders çalışıyor 📚" />
+            </div>
+            <div class="form-group">
+              <label>Bias</label>
+              <input type="text" id="editBias" placeholder="Örn: Felix / Wonyoung / San" />
+            </div>
+            <div class="form-group">
+              <label>Sosyal Pil (%0 - %100)</label>
+              <input type="range" id="editBattery" min="0" max="100" value="80" />
+            </div>
+            <div class="form-group">
+              <label>Kart Çerçevesi</label>
+              <select id="editFrame">
+                <option value="frame-default">✨ Standart</option>
+                <option value="frame-holo">🌈 Holografik</option>
+                <option value="frame-sparkle">💖 Parıltılı Pembe</option>
+                <option value="frame-dark">🖤 Koyu Mor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Köşe Sticker'ı</label>
+              <select id="editSticker">
+                <option value="🎀">🎀</option><option value="✨">✨</option>
+                <option value="🧸">🧸</option><option value="💿">💿</option>
+                <option value="🍓">🍓</option><option value="🐰">🐰</option>
+              </select>
+            </div>
+          </div>
+          <button id="saveProfileBtn" class="primary-btn">Kartımı Kaydet ✨</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <canvas id="fxCanvas"></canvas>
+  <script src="app.js"></script>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBglvYsGvTVK4krJe0rNLWvpCdJpQGj48I",
+      authDomain: "kpop-crew-hub.firebaseapp.com",
+      projectId: "kpop-crew-hub",
+      storageBucket: "kpop-crew-hub.firebasestorage.app",
+      messagingSenderId: "771941755041",
+      appId: "1:771941755041:web:f7761be67da78bab3b68e0",
+      measurementId: "G-YQT4V8CXZC"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+  </script>
+</body>
+</html>

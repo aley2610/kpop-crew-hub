@@ -1,0 +1,15 @@
+{
+  "name": "K-Pop Crew Hub",
+  "short_name": "Crew Hub",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f0ff",
+  "theme_color": "#9c6ade",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3209/3209265.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
