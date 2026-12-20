@@ -1,1 +1,1 @@
-$items = Get-ChildItem "images/gacha" -File | ForEach-Object { '  { name: "' + $_.BaseName + '", rarity: rarities[Math.floor(Math.random() * rarities.length)], img: "images/gacha/' + $_.Name + '" }' }; "const gachaPool = [`n" + ($items -join ",`n") + "`n];" | Set-Clipboard
+$items = Get-ChildItem "images" -File | ForEach-Object { '  { name: "' + $_.BaseName + '", rarity: rarities[Math.floor(Math.random() * rarities.length)], img: "images/' + $_.Name + '" }' }; "const gachaPool = [`n" + ($items -join ",`n") + "`n];" | Set-Clipboard
