@@ -259,9 +259,14 @@ function getGroup() {
 // Grubu hem telefonda/tarayıcıda (localStorage) hem Firebase'de kaydet
 function saveGroup() {
   save("hub_groups", groups);
-  if (window.db && activeCode && groups[activeCode]) {
+  if (!window.db) {
+    console.warn("⚠️ window.db bulunamadı! index.html içinde Firebase bağlantısını kontrol et.");
+    return;
+  }
+  if (activeCode && groups[activeCode]) {
     window.db.collection("groups").doc(activeCode).set(groups[activeCode], { merge: true })
-      .catch(err => console.error("Firebase kayıt hatası:", err));
+      .then(() => console.log("✅ Firebase'e kaydedildi:", activeCode))
+      .catch(err => console.error("❌ Firebase kayıt hatası:", err));
   }
 }
 
@@ -278,7 +283,7 @@ function listenToGroup(code) {
         renderGroupApp();
       }
     }
-  });
+  }, err => console.error("❌ Firebase dinleme hatası:", err));
 }
 
 function logActivity(msg) {
@@ -335,6 +340,7 @@ window.openGroup = (c) => {
   initApp();
 };
 
+// DÜZELTİLDİ: activeCode önce atanıyor, sonra Firebase'e kaydediliyor!
 document.getElementById("createGroupBtn").addEventListener("click", () => {
   const name = document.getElementById("newGroupName").value.trim(); if (!name) return alert("Grup adı yazmalısın!");
   const code = "KPOP-" + Math.floor(1000 + Math.random() * 9000);
@@ -344,7 +350,10 @@ document.getElementById("createGroupBtn").addEventListener("click", () => {
     activities: [`${currentUser.name} grubu kurdu ✨`], pet: { name: "Mochi", emoji: "🐰", level: 1, xp: 0 },
     memories: [{ text: "İlk anımız! ✨", author: currentUser.name }], ping: "Henüz dürtme yok."
   };
-  saveGroup(); openGroup(code);
+  activeCode = code;
+  localStorage.setItem("hub_active_code", code);
+  saveGroup();
+  openGroup(code);
 });
 
 document.getElementById("joinGroupBtn").addEventListener("click", async () => {
@@ -358,11 +367,13 @@ document.getElementById("joinGroupBtn").addEventListener("click", async () => {
         groups[code] = snap.data();
       }
     } catch (e) {
-      console.error(e);
+      console.error("Firebase arama hatası:", e);
     }
   }
 
   if (!groups[code]) return alert("Grup bulunamadı!");
+  activeCode = code;
+  localStorage.setItem("hub_active_code", code);
   if (!groups[code].members.some(m => m.id === currentUser.id)) {
     groups[code].members.push({ ...currentUser });
     groups[code].chats.push(`${currentUser.name} katıldı! 👋`);
