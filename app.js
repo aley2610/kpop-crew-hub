@@ -966,3 +966,27 @@ document.getElementById("confettiBtn").addEventListener("click", launchConfetti)
 
 startWc();
 initApp();
+// --- TOPLOADER SÜSLENMİŞ KARTI KAYDET ---
+document.getElementById("saveTlBtn")?.addEventListener("click", () => {
+  const tlImg = document.querySelector("#tlImgWrap img");
+  if (!tlImg) return alert("Önce süslemek için bir kart çekmelisin! 🎴");
+
+  const layer = document.getElementById("tlStickersLayer");
+  const stickers = Array.from(layer.querySelectorAll(".tl-sticker-item")).map(el => ({
+    emoji: el.textContent.trim(),
+    left: el.style.left || "20px",
+    top: el.style.top || "20px"
+  }));
+
+  const g = getGroup();
+  g.savedToploaders = g.savedToploaders || [];
+  g.savedToploaders.unshift({
+    img: tlImg.getAttribute("src"),
+    stickers,
+    by: currentUser ? currentUser.name : "Anonim"
+  });
+
+  logActivity(`${currentUser.name} süslenmiş toploader kartını kaydetti 🎀`);
+  saveGroup();
+  alert("Süslenmiş kartın kaydedildi! ✨");
+});
